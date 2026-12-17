@@ -1,4 +1,4 @@
-// Probe the new full model gallery only (no legacy).
+﻿// Probe the new full model gallery only (no legacy).
 const { chromium } = require('playwright-core')
 const fs = require('fs'); const path = require('path')
 const OUT = path.resolve(__dirname, '..', '..', 'reports', 'shots'); fs.mkdirSync(OUT, { recursive: true })
@@ -12,9 +12,9 @@ const ARGS = ['--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '
   p.on('response', r => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url().split('/').slice(-2).join('/')) })
   const prefix = process.env.SHOT_PREFIX || 'fulltest'
   const shot = async n => { await p.screenshot({ path: path.join(OUT, prefix + '-' + n + '.png') }); console.log('shot', n) }
-  const waitReady = async (ms = 240000) => p.waitForFunction(() => window.__fullState && window.__fullState().stats && window.__fullState().loading === null, null, { timeout: ms }).then(() => true).catch(() => false)
+  const waitReady = async (ms = 240000) => p.waitForFunction(() => window.__fullState && window.__fullState().stats && window.__fullState().loading === null, null, { timeout: ms }).then(() => true).catch(() => false) // LIVE_READY
   await p.goto(BASE + '#/cars?car=aito-m9&scene=studio', { waitUntil: 'domcontentloaded' })
-  console.log('route', await p.evaluate(() => window.__studioRoute), 'ready', await waitReady())
+  console.log('route', await p.evaluate(() => window.__studioRoute), 'ready', await waitReady()); fs.writeFileSync(path.join(OUT,prefix+'-gallery-errors.txt'), errs.join('\\n')||'NO ERRORS')
   await p.waitForTimeout(2000); await shot('m9-studio')
   // scenes
   const scenes = ['neon', 'beach', 'dusk', 'midnight', 'fog', 'bund', 'studio']
