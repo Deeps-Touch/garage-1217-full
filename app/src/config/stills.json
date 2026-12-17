@@ -1,0 +1,26 @@
+[
+  {
+    "id": "Subaru",
+    "name": "安和昴",
+    "subtitle": "鼓击与电粉",
+    "code": "05 / 1"
+  },
+  {
+    "id": "Asuka",
+    "name": "明日香",
+    "subtitle": "燃橙与警戒线",
+    "code": "05 / 2"
+  },
+  {
+    "id": "Tianyi",
+    "name": "洛天依",
+    "subtitle": "海风与花窗",
+    "code": "05 / 3"
+  },
+  {
+    "id": "Miku",
+    "name": "初音未来",
+    "subtitle": "薄荷色电波",
+    "code": "05 / 4"
+  }
+]

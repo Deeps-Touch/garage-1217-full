@@ -1,0 +1,26 @@
+{
+  "name": "car-livery-viewer",
+  "private": true,
+  "type": "module",
+  "version": "1.4.1",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/vr.mjs && node tests/assets.mjs && node tests/picking.mjs && node tests/springs.mjs && node tests/drive.mjs && node tests/controls.mjs && node tests/model.mjs && node tests/model.mjs public/models/car-mobile.glb && node tests/joints.mjs && node tests/wells.mjs && node tests/wells.mjs public/models/car-mobile.glb"
+  },
+  "dependencies": {
+    "lucide-react": "0.555.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "@vitejs/plugin-react": "5.1.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  }
+}

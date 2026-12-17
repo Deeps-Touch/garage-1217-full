@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+.vite/
+*.log
+reports/
+publish/
+tools/runtime/
+tools/npm/
+tools/analysis/node_modules/
+app/node_modules/
+app/.vite/
+app/reports/
