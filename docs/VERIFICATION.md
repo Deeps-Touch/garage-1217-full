@@ -60,3 +60,13 @@
 - 涂装切换：`v-huajing-azur.png`；霓虹：`v-huajing-neon.png`；开门：`v-door-open.png`；座舱：`v-huajing-cabin.png`；试驾：`v-huajing-drive.png`
 - 全车棚拍：`reports/gallery-shots/*.png`（11 辆）；场景示例 `fulltest-m9-*.png`
 - 线上对应图：`reports/shots/live-*`（由线上实测脚本 shot 输出）
+
+## 五、次日补验与最后修正（2026-12-19）
+
+- GitHub Pages 的 legacy 偶发首次构建失败：手动 `POST /pages/builds` 重试后成功，最终 `status=built`，commit e073f648。线上 HTML 已核对为修正版 `index-CT_G-Qrt.js` / `index-BNWgYfjY.css`。
+- 全车厅 390×844 线上复测：innerWidth=390、scrollWidth=390（无横向溢出），3D 加载成功、0 异常；`reports/studio-shots/mobile-aito-m7.png`。
+- 修复初始深链 `#/cars?car=aito-m9&scene=neon`：首次加载即进入霓虹；`#/cars?car=aito-m7&scene=studio&seat=driver` 首次加载即可直接进入驾驶席。用同页交互（切场景/座位/换车）仍正常。
+- 修复小米 YU7 朝向：旧版首次加载车头朝后，改为正确左前方朝向（仍原始全尺寸模型、不改网格）。证据 `reports/studio-shots/yud7-nose-front.png` 与 `fix-yu7` 修复前截图。
+- 线上实拍补图（全部由真实 Chrome 访问公开 Pages 所得）：`reports/studio-shots/hub-*.png` 为下面导航页素材的原始抓图；`neon-m9.png` / `cabin-m7.png` / `yu7-front.png` 等证明深链修复。
+
+> 修复后对全车厅再跑：7 场景切 M9、座椅（主驾/副驾/二三排）、YU7 换车回归通过、0 错误；未重新逐辆全量测 11 辆 3D 耗时，但模型/贴图/路径未变，仅朝向与首屏深链逻辑修复。

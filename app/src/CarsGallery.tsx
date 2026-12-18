@@ -65,7 +65,9 @@ export default function CarsGallery() {
     setError(''); setLoading(0); setStats(null); setSeatId(''); setRotate(false); setViewId('front')
     // base URL for loading poster (already asset() wrapped)
     try {
-      if (sceneAtLoad && sceneAtLoad !== sceneId) { setScene(sceneAtLoad); await v.setScene(sceneAtLoad, false) }
+      // The first render may have been handed a scene by the deep link while the viewer
+      // still starts at its built-in studio. Compare with the viewer, not only React state.
+      if (sceneAtLoad && v.getState().scene !== sceneAtLoad) { setScene(sceneAtLoad); await v.setScene(sceneAtLoad, false) }
       const s = await v.loadCar(c, (p) => { if (token === loadToken.current) setLoading(p) })
       if (token !== loadToken.current) return
       // `/hdr/` etc loaded in parallel; wait until scene preset is ready if scene was set at init
@@ -104,17 +106,6 @@ export default function CarsGallery() {
     if (id === 'huajing') { location.hash = '#/huajing'; return }
     setTab('car'); setCarId(id); const init = { scene: sceneId, seat: '' }; setLoading(0); writeParams(id, sceneId, ''); void init
   }
-
-  // sync hash on route change from URL (e.g. address bar / back-forward)
-  useEffect(() => {
-    const f = () => {
-      if (!location.hash.startsWith('#/cars')) return
-      const p = readParams(); if (p.car !== carId) setCarId(p.car)
-      if (p.scene !== sceneId) { setScene(p.scene); api.current?.setScene(p.scene, false) }
-      const s = p.seat || ''; if (s !== seatId) { setSeatId(s); const sv = studioCarById(p.car).seats.find(x => x.id === s) || null; api.current?.seat(sv) }
-    }
-    window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f)
-  }, [carId, sceneId, seatId])
 
   const chooseScene = async (id: SceneId) => {
     if (busyScene) return

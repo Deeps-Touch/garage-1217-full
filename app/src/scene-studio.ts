@@ -56,7 +56,7 @@ export const studioCars: StudioCar[] = [
   },
   {
     id:'xiaomi-yu7', name:'小米 YU7', en:'XIAOMI YU7', cat:'中大型 SUV', year:'2025', paint:'白色', paintHex:'#e5e5e3',
-    file:'models/full/xiaomi-yu7.glb', poster:'renders-full/xiaomi-yu7.webp', thumb:'thumbs-full/xiaomi-yu7.webp', tris:579290, bytes:'6.51 MB', yaw:Math.PI/2, scale:1, original:'原厂漆', cabinNote:'原模型有完整中控、仪表与前后座几何；座舱机位已按实际内饰包围盒标定。',
+    file:'models/full/xiaomi-yu7.glb', poster:'renders-full/xiaomi-yu7.webp', thumb:'thumbs-full/xiaomi-yu7.webp', tris:579290, bytes:'6.51 MB', yaw:-Math.PI/2, scale:1, original:'原厂漆', cabinNote:'原模型有完整中控、仪表与前后座几何；座舱机位已按实际内饰包围盒标定。',
     seats: [
       { id:'driver', name:'驾驶席', eye:[-0.20, 1.12, -0.36], at:[0.60, 0.92, -0.30] },
       { id:'passenger', name:'副驾驶', eye:[-0.20, 1.12, 0.36], at:[0.60, 0.92, 0.30] },
